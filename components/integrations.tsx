@@ -34,15 +34,15 @@ export function Integrations(): JSX.Element {
       id="integrations"
       className="border-b border-[var(--ds-gray-alpha-400)] scroll-mt-16"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:items-center">
-        <div className="flex flex-col gap-5">
+      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-20 sm:px-8 sm:py-28">
+        <div className="flex flex-col items-center gap-5 text-center">
           <span className="text-label-13 uppercase tracking-wide text-[var(--ds-blue-700)]">
             Integrations
           </span>
           <h2 className="text-heading-32 text-[var(--ds-gray-1000)] text-balance sm:text-heading-40">
             Plugs into the tools you already run
           </h2>
-          <p className="max-w-md text-copy-16 text-[var(--ds-gray-900)] text-pretty sm:text-copy-18">
+          <p className="max-w-xl text-copy-16 text-[var(--ds-gray-900)] text-pretty sm:text-copy-18">
             Helix connects to over 200 systems out of the box. Sync data,
             trigger workflows, and let agents act across your entire stack — no
             glue code required.
@@ -59,33 +59,45 @@ export function Integrations(): JSX.Element {
           </div>
         </div>
 
-        <div className="relative h-80 overflow-hidden">
+        <div
+          className="relative overflow-hidden"
+          style={{
+            maskImage:
+              'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+          }}
+        >
           <style>{`
-            @keyframes verticalCarousel {
+            @keyframes horizontalCarousel {
               0% {
-                transform: translateY(0);
+                transform: translateX(0);
               }
               100% {
-                transform: translateY(calc(-100% / 2));
+                transform: translateX(calc(-100% / 2));
               }
             }
-            
+
             .carousel-track {
-              animation: verticalCarousel 40s linear infinite;
+              animation: horizontalCarousel 40s linear infinite;
             }
-            
+
             .carousel-track:hover {
               animation-play-state: paused;
             }
           `}</style>
-          <div className="carousel-track flex flex-col gap-4 h-max">
+          <div className="carousel-track flex w-max flex-row gap-4">
             {/* Original items */}
             {INTEGRATIONS.map(({ Logo, label }) => (
               <div
                 key={`original-${label}`}
-                className="flex flex-row items-center justify-start gap-4 rounded-xl border border-[var(--ds-gray-alpha-400)] bg-[var(--ds-background-200)] text-[var(--ds-gray-1000)] px-6 py-4 min-w-max"
+                className="flex shrink-0 flex-row items-center justify-center gap-3 rounded-xl border border-[var(--ds-gray-alpha-400)] bg-[var(--ds-background-200)] px-6 py-4"
               >
-                <Logo height={32} aria-label={label} style={{ width: 'auto', flexShrink: 0 }} />
+                <Logo
+                  height={28}
+                  aria-label={label}
+                  style={{ width: 'auto', flexShrink: 0 }}
+                />
                 <span className="text-copy-16 font-semibold text-[var(--ds-gray-900)]">
                   {label}
                 </span>
@@ -95,10 +107,14 @@ export function Integrations(): JSX.Element {
             {INTEGRATIONS.map(({ Logo, label }) => (
               <div
                 key={`duplicate-${label}`}
-                className="flex flex-row items-center justify-start gap-4 rounded-xl border border-[var(--ds-gray-alpha-400)] bg-[var(--ds-background-200)] text-[var(--ds-gray-1000)] px-6 py-4 min-w-max"
+                className="flex shrink-0 flex-row items-center justify-center gap-3 rounded-xl border border-[var(--ds-gray-alpha-400)] bg-[var(--ds-background-200)] px-6 py-4"
                 aria-hidden="true"
               >
-                <Logo height={32} aria-label={label} style={{ width: 'auto', flexShrink: 0 }} />
+                <Logo
+                  height={28}
+                  aria-label={label}
+                  style={{ width: 'auto', flexShrink: 0 }}
+                />
                 <span className="text-copy-16 font-semibold text-[var(--ds-gray-900)]">
                   {label}
                 </span>
